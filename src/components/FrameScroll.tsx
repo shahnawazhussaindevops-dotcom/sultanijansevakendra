@@ -26,7 +26,7 @@ const slideTexts = [
     end: 0.6,
   },
   {
-    text: "12+ Years of Service",
+    text: "4+ Years of Service",
     sub: "5000+ happy clients · 50+ services · 100+ partner villages",
     start: 0.55,
     end: 0.8,

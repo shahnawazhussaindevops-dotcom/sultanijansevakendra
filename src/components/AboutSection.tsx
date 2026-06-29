@@ -6,7 +6,7 @@ import { Shield, Award, Users, Building2, HandshakeIcon, Sparkles } from "lucide
 
 const stats = [
   { icon: Users, value: "5000+", label: "Happy clients" },
-  { icon: Building2, value: "12+", label: "Years experience" },
+  { icon: Building2, value: "4+", label: "Years experience" },
   { icon: Shield, value: "50+", label: "Services offered" },
   { icon: Award, value: "100+", label: "Partner villages" },
 ]

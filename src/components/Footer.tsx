@@ -44,7 +44,7 @@ export default function Footer() {
             </Link>
             <p className="text-sm text-muted leading-relaxed max-w-xs mb-6">
               Your trusted partner for government documentation and cyber cafe services.
-              CSC VLE certified with 12+ years of community service.
+              CSC VLE certified with 4+ years of community service.
             </p>
             <p className="text-xs text-muted/70 leading-relaxed mb-4">
               Sunar wali gali, Bhangel chowki<br />

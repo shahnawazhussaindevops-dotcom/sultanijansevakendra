@@ -4,6 +4,9 @@ import { motion } from "motion/react"
 import {
   CreditCard, Fingerprint, Vote, BookOpen, ScrollText, ShoppingBasket,
   Calendar, Shield, FileWarning, Building2, FileText, ArrowLeftRight,
+  Landmark, Wallet, Smartphone, Tv, Zap, Droplets, Flame, Phone, Car,
+  Heart, MapPin, UserCheck, FilePlus, RefreshCw, UserPlus, Settings,
+  Percent, ClipboardCheck, Bus, Hotel, Plane, Train,
   type LucideIcon
 } from "lucide-react"
 import { cyberServices, type ServiceItem } from "@/lib/utils"
@@ -12,6 +15,9 @@ import Link from "next/link"
 const iconMap: Record<string, LucideIcon> = {
   CreditCard, Fingerprint, Vote, BookOpen, ScrollText, ShoppingBasket,
   Calendar, Shield, FileWarning, Building2, FileText, ArrowLeftRight,
+  Landmark, Wallet, Smartphone, Tv, Zap, Droplets, Flame, Phone, Car,
+  Heart, MapPin, UserCheck, FilePlus, RefreshCw, UserPlus, Settings,
+  Percent, ClipboardCheck, Bus, Hotel, Plane, Train,
 }
 
 export default function ServicesSection() {
