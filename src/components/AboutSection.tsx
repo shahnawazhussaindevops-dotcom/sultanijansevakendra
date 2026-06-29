@@ -1,22 +1,21 @@
 "use client"
 
-import { motion } from "motion/react"
-import { useInView } from "motion/react"
 import { useRef } from "react"
-import { Shield, Award, Users, Building2, Globe, HandshakeIcon, Sparkles } from "lucide-react"
+import { motion, useInView } from "motion/react"
+import { Shield, Award, Users, Building2, HandshakeIcon, Sparkles } from "lucide-react"
 
 const stats = [
-  { icon: Users, value: "5000+", label: "Happy Clients" },
-  { icon: Building2, value: "12+", label: "Years Experience" },
-  { icon: Shield, value: "50+", label: "Services Offered" },
-  { icon: Globe, value: "100+", label: "Partner Villages" },
+  { icon: Users, value: "5000+", label: "Happy clients" },
+  { icon: Building2, value: "12+", label: "Years experience" },
+  { icon: Shield, value: "50+", label: "Services offered" },
+  { icon: Award, value: "100+", label: "Partner villages" },
 ]
 
 const roles = [
-  { icon: Award, title: "CSC VLE ID Holder", description: "Authorized Common Service Centre Village Level Entrepreneur providing digital services to rural citizens." },
-  { icon: Building2, title: "E-District Kendra Prabhari", description: "Designated in-charge for e-District services including certificate issuance and government document processing." },
-  { icon: HandshakeIcon, title: "Bank BC Partner", description: "Banking Correspondent partner facilitating banking services in underserved and rural areas." },
-  { icon: Sparkles, title: "Form Filler & Sarkari Expert", description: "Expert assistance in government form filling, Sarkari result tracking, and documentation." },
+  { icon: Award, title: "CSC VLE ID Holder", description: "Authorized Common Service Centre Village Level Entrepreneur." },
+  { icon: Building2, title: "E-District Kendra Prabhari", description: "Designated in-charge for e-District certificate services." },
+  { icon: HandshakeIcon, title: "Bank BC Partner", description: "Banking Correspondent for rural banking access." },
+  { icon: Sparkles, title: "Sarkari Expert", description: "Expert assistance in government forms and documentation." },
 ]
 
 export default function AboutSection() {
@@ -24,64 +23,53 @@ export default function AboutSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
   return (
-    <section id="about" ref={ref} className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="inline-block px-3 py-1 text-xs font-medium rounded-full bg-primary-light/10 text-primary-light border border-primary-light/20 mb-4 font-mono uppercase tracking-wider">
-            About Us
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold">
-            Who We <span className="text-gradient">Are</span>
+    <section id="about" ref={ref} className="relative py-28 sm:py-36">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8">
+        <div className="max-w-2xl mb-16">
+          <p className="section-label">About</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold tracking-tight text-foreground">
+            Who we are
           </h2>
-          <p className="mt-4 text-muted font-body max-w-2xl mx-auto">
-            Sultani Jan Seva Kendra is your trusted partner for all government documentation and cyber cafe services.
-            We bridge the digital divide by bringing essential services to your doorstep.
+          <p className="mt-4 text-muted leading-relaxed max-w-[65ch]">
+            Sultani Jan Seva Kendra bridges the digital divide by bringing essential documentation
+            services to your doorstep.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 * i }}
-              className="glass rounded-2xl p-6 text-center hover:neon-border transition-all duration-300 group"
+              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="card p-6 sm:p-7 text-center group"
             >
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-light/20 to-accent/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                <stat.icon className="w-6 h-6 text-primary-light" />
+              <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3 group-hover:bg-primary/20 transition-colors">
+                <stat.icon className="w-5 h-5 text-primary" />
               </div>
-              <div className="text-2xl sm:text-3xl font-heading font-bold text-gradient">{stat.value}</div>
+              <div className="text-2xl sm:text-3xl font-heading font-bold text-foreground">{stat.value}</div>
               <div className="text-sm text-muted mt-1">{stat.label}</div>
             </motion.div>
           ))}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-5">
           {roles.map((role, i) => (
             <motion.div
               key={role.title}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+              initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 + i * 0.1 }}
-              className="glass rounded-2xl p-6 sm:p-8 hover:neon-border transition-all duration-300 group cursor-pointer"
+              transition={{ duration: 0.5, delay: 0.2 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="card p-6 sm:p-8 group"
             >
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary-light/20 to-accent/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                  <role.icon className="w-7 h-7 text-primary-light" />
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                  <role.icon className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-lg sm:text-xl font-heading font-semibold text-foreground group-hover:text-primary-light transition-colors">
-                    {role.title}
-                  </h3>
-                  <p className="mt-2 text-muted font-body leading-relaxed">
-                    {role.description}
-                  </p>
+                  <h3 className="text-lg font-heading font-semibold text-foreground">{role.title}</h3>
+                  <p className="mt-1.5 text-sm text-muted leading-relaxed">{role.description}</p>
                 </div>
               </div>
             </motion.div>
@@ -89,18 +77,18 @@ export default function AboutSection() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-12 glass rounded-2xl p-8 sm:p-10 text-center"
+          transition={{ duration: 0.5, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-12 card p-8 sm:p-10 text-center"
         >
-          <p className="text-lg sm:text-xl font-heading font-semibold text-foreground max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl font-heading font-semibold text-foreground leading-relaxed max-w-3xl mx-auto">
             &ldquo;We provide services to all small cyber cafe owners who work on documentation projects.
-            <span className="text-gradient"> Empowering local entrepreneurs with digital solutions.</span>&rdquo;
+            <span className="text-primary"> Empowering local entrepreneurs with digital solutions.</span>&rdquo;
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-muted font-body">
+          <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-muted">
             <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary-light" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               CSC VLE ID Holder
             </span>
             <span className="flex items-center gap-2">
@@ -108,7 +96,7 @@ export default function AboutSection() {
               E-District Kendra Prabhari
             </span>
             <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               Bank BC Partner
             </span>
           </div>

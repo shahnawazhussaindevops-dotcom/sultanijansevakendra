@@ -17,9 +17,10 @@ function getInitialTheme(): Theme {
   if (typeof window === "undefined") return "dark"
   const stored = localStorage.getItem("theme") as Theme | null
   if (stored === "light") {
-    document.documentElement.classList.add("light")
+    document.documentElement.classList.remove("dark")
     return "light"
   }
+  document.documentElement.classList.add("dark")
   return "dark"
 }
 
@@ -30,7 +31,7 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark"
       localStorage.setItem("theme", next)
-      document.documentElement.classList.toggle("light", next === "light")
+      document.documentElement.classList.toggle("dark", next === "dark")
       return next
     })
   }, [])

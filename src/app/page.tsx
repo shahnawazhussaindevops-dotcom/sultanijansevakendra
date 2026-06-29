@@ -1,6 +1,7 @@
 "use client"
 
 import FrameScroll from "@/components/FrameScroll"
+import HeroSection from "@/components/HeroSection"
 import ServicesSection from "@/components/ServicesSection"
 import AboutSection from "@/components/AboutSection"
 import TestimonialMarquee from "@/components/TestimonialMarquee"
@@ -12,7 +13,8 @@ export default function Home() {
   return (
     <>
       <ThreeBackground />
-      <FrameScroll totalFrames={300} />
+      <FrameScroll />
+      <HeroSection />
       <ServicesSection />
       <AboutSection />
       <TestimonialMarquee />

@@ -14,14 +14,14 @@ export default function ThreeBackground() {
     let animId: number
     const particles: { x: number; y: number; vx: number; vy: number; size: number; alpha: number }[] = []
 
-    for (let i = 0; i < 80; i++) {
+    for (let i = 0; i < 60; i++) {
       particles.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
         size: Math.random() * 2 + 0.5,
-        alpha: Math.random() * 0.5 + 0.1,
+        alpha: Math.random() * 0.4 + 0.05,
       })
     }
 
@@ -35,8 +35,10 @@ export default function ThreeBackground() {
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-      const isLight = document.documentElement.classList.contains("light")
-      const color = isLight ? "59, 130, 246" : "59, 130, 246"
+      const isDark = document.documentElement.classList.contains("dark")
+      const r = isDark ? 251 : 146
+      const g = isDark ? 191 : 84
+      const b = isDark ? 36 : 36
 
       particles.forEach((p) => {
         p.x += p.vx
@@ -46,14 +48,14 @@ export default function ThreeBackground() {
 
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${color}, ${p.alpha})`
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${p.alpha})`
         ctx.fill()
       })
 
       const style = getComputedStyle(document.documentElement)
       const borderColor = style.getPropertyValue("--border").trim()
 
-      ctx.strokeStyle = borderColor || "rgba(30, 41, 59, 0.3)"
+      ctx.strokeStyle = borderColor || "rgba(30, 41, 59, 0.2)"
       ctx.lineWidth = 0.5
       const step = 80
       for (let x = 0; x < canvas.width; x += step) {
@@ -83,7 +85,7 @@ export default function ThreeBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 -z-10 pointer-events-none opacity-50"
+      className="fixed inset-0 -z-10 pointer-events-none opacity-40"
     />
   )
 }
