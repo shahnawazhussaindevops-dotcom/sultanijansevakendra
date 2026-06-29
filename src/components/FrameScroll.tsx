@@ -59,12 +59,12 @@ function SlideText({
   return (
     <motion.div
       style={{ x, opacity, filter }}
-      className="absolute left-6 sm:left-12 md:left-16 lg:left-24 top-1/2 -translate-y-1/2 max-w-[75vw] sm:max-w-xl pointer-events-none"
+      className="absolute left-6 sm:left-12 md:left-16 lg:left-24 top-1/2 -translate-y-1/2 max-w-[70vw] sm:max-w-xl pointer-events-none"
     >
-      <h2 className="text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white leading-[1.05] tracking-tight text-balance">
+      <h2 className="text-xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white leading-[1.05] tracking-tight text-balance">
         {item.text}
       </h2>
-      <p className="mt-2 sm:mt-4 text-xs sm:text-base text-white/60 font-body max-w-md leading-relaxed">
+      <p className="mt-1.5 sm:mt-4 text-[10px] sm:text-base text-white/60 font-body max-w-md leading-relaxed">
         {item.sub}
       </p>
     </motion.div>
@@ -77,7 +77,7 @@ export default function FrameScroll() {
   const cacheRef = useRef<Map<number, HTMLImageElement>>(new Map())
   const currentRef = useRef(0)
   const pendingRef = useRef<Set<number>>(new Set())
-  const [showCanvas, setShowCanvas] = useState(false)
+  const [ready, setReady] = useState(false)
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -143,27 +143,28 @@ export default function FrameScroll() {
     const img = cacheRef.current.get(index)
     if (!img) return
 
-    const dpr = window.devicePixelRatio || 1
-    const w = canvas.width / dpr
-    const h = canvas.height / dpr
+    const cw = canvas.width
+    const ch = canvas.height
+    const iw = img.naturalWidth
+    const ih = img.naturalHeight
 
-    const imgAspect = img.naturalWidth / img.naturalHeight
-    const canvasAspect = w / h
+    const imgAspect = iw / ih
+    const canvasAspect = cw / ch
 
     let dw: number, dh: number, dx: number, dy: number
     if (canvasAspect > imgAspect) {
-      dw = w
-      dh = w / imgAspect
+      dw = cw
+      dh = cw / imgAspect
       dx = 0
-      dy = (h - dh) / 2
+      dy = (ch - dh) / 2
     } else {
-      dh = h
-      dw = h * imgAspect
-      dx = (w - dw) / 2
+      dh = ch
+      dw = ch * imgAspect
+      dx = (cw - dw) / 2
       dy = 0
     }
 
-    ctx.clearRect(0, 0, w, h)
+    ctx.clearRect(0, 0, cw, ch)
     ctx.drawImage(img, dx, dy, dw, dh)
   }, [])
 
@@ -176,12 +177,10 @@ export default function FrameScroll() {
     const resize = () => {
       const rect = canvas.parentElement?.getBoundingClientRect()
       if (!rect) return
-      const dpr = window.devicePixelRatio || 1
-      canvas.width = rect.width * dpr
-      canvas.height = rect.height * dpr
+      canvas.width = rect.width * (window.devicePixelRatio || 1)
+      canvas.height = rect.height * (window.devicePixelRatio || 1)
       canvas.style.width = `${rect.width}px`
       canvas.style.height = `${rect.height}px`
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       drawFrame(currentRef.current)
     }
 
@@ -191,24 +190,31 @@ export default function FrameScroll() {
   }, [drawFrame])
 
   useEffect(() => {
-    loadImage(0).then(() => {
-      setShowCanvas(true)
+    let cancelled = false
+
+    const init = async () => {
+      await loadImage(0)
+      if (cancelled) return
+      setReady(true)
+      drawFrame(0)
       loadWindow(0)
-    })
+    }
+
     loadImage(1)
     loadImage(2)
-  }, [loadImage, loadWindow])
+    init()
+
+    return () => { cancelled = true }
+  }, [loadImage, loadWindow, drawFrame])
 
   useEffect(() => {
-    const unsub = frameIndex.on("change", async (v) => {
+    const unsub = frameIndex.on("change", (v) => {
       const idx = Math.round(v)
       if (idx === currentRef.current) return
       currentRef.current = idx
 
       const img = cacheRef.current.get(idx)
-      if (img) {
-        drawFrame(idx)
-      }
+      if (img) drawFrame(idx)
 
       loadWindow(idx)
     })
@@ -223,10 +229,10 @@ export default function FrameScroll() {
       <div className="sticky top-0 h-dvh w-full overflow-hidden bg-black">
         <canvas
           ref={canvasRef}
-          className="w-full h-full"
+          className="block w-full h-full"
         />
 
-        {!showCanvas && (
+        {!ready && (
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-black">
             <div className="text-center">
               <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
@@ -235,7 +241,7 @@ export default function FrameScroll() {
           </div>
         )}
 
-        {showCanvas && (
+        {ready && (
           <div className="absolute inset-0 z-10">
             {slideTexts.map((item) => (
               <SlideText key={item.text} item={item} progress={smoothProgress} />
